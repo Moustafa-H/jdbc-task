@@ -1,21 +1,45 @@
-package org.example.jdbctask.model;
+package org.example.jdbctask.entity;
 
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Component;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
-@Component
-@Scope("prototype")
+@Entity
+//@Table(name = "Course")
 public class Course {
-    private int id;
+
+    @Id
+    @Column(
+            name = "id",
+            updatable = false
+    )
+    private Integer id;
+
+    @Column(
+            name = "name",
+            nullable = false
+    )
     private String name;
+
     private String description;
+
     private int credit;
 
-    public int getId() {
+    public Course() {}
+
+    public Course(int id, String name, String description, int credit) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.credit = credit;
+    }
+
+    public Integer getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 

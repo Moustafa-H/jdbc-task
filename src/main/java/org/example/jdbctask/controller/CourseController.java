@@ -1,6 +1,6 @@
 package org.example.jdbctask.controller;
 
-import org.example.jdbctask.model.Course;
+import org.example.jdbctask.entity.Course;
 import org.example.jdbctask.service.CourseService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -18,7 +18,8 @@ public class CourseController {
 
     @GetMapping("/course/{id}")
     public String getCourse(@PathVariable int id) {
-        return courseService.viewCourse(id).toString();
+        Course c = courseService.viewCourse(id);
+        return c.getId() != null ? c.toString() : "Not found.";
     }
 
     @PostMapping("/course/add")
@@ -26,11 +27,11 @@ public class CourseController {
                             @RequestParam String name,
                             @RequestParam(required = false) String desc,
                             @RequestParam(required = false) Integer credit) {
-        Course course = new Course();
-        course.setId(id);
-        course.setName(name);
-        course.setDescription(desc != null ? desc : "");
-        course.setCredit(credit != null ? credit : 0);
+        Course course = new Course(
+                id,
+                name,
+                desc != null ? desc : "",
+                credit != null ? credit : 0 );
         return courseService.addCourse(course);
     }
 
@@ -51,13 +52,13 @@ public class CourseController {
         return courseService.deleteCourse(id);
     }
 
-    @GetMapping("/courses")
-    public String getRecommendedCourses() {
-        List<Course> courses = courseService.getTopRatedCourses(2);
-        String res = "";
-        for (Course c : courses) {
-            res += c.toString() + "\n";
-        }
-        return res;
-    }
+//    @GetMapping("/courses")
+//    public String getRecommendedCourses() {
+//        List<Course> courses = courseService.getTopRatedCourses(2);
+//        String res = "";
+//        for (Course c : courses) {
+//            res += c.toString() + "\n";
+//        }
+//        return res;
+//    }
 }
