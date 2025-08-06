@@ -3,6 +3,7 @@ package org.example.jdbctask.controller;
 import org.example.jdbctask.entity.Course;
 import org.example.jdbctask.service.CourseService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -52,13 +53,26 @@ public class CourseController {
         return courseService.deleteCourse(id);
     }
 
-//    @GetMapping("/courses")
-//    public String getRecommendedCourses() {
-//        List<Course> courses = courseService.getTopRatedCourses(2);
-//        String res = "";
-//        for (Course c : courses) {
-//            res += c.toString() + "\n";
-//        }
-//        return res;
-//    }
+    @GetMapping("/courses")
+    public String getRecommendedCourses() {
+        List<Course> courses = courseService.getTopRatedCourses(2);
+        String res = "";
+        for (Course c : courses) {
+            res += c.toString() + "\n";
+        }
+        return res;
+    }
+
+    @GetMapping("/courses/{pageNumber}")
+    public String getRecommendedCourses(@PathVariable int pageNumber) {
+        int itemsPerPage = 2;
+        Page<Course> coursePage = courseService.getPaginatedCourses(pageNumber, itemsPerPage);
+        List<Course> courses = coursePage.get().toList();
+        String res = "";
+        for (Course c : courses) {
+            res += c.toString() + "\n";
+        }
+        res += coursePage.toString().split(" containing")[0];
+        return res;
+    }
 }

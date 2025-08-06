@@ -3,18 +3,22 @@ package org.example.jdbctask.service;
 import org.example.jdbctask.entity.Course;
 import org.example.jdbctask.repository.CourseRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class CourseService {
     private CourseRepository courseRepo;
 
     @Autowired
-    public void setCourseRepo(CourseRepository cr) {
-        this.courseRepo = cr;
+    public void setCourseRepo(CourseRepository courseRepo) {
+        this.courseRepo = courseRepo;
     }
 
     public String addCourse(Course course) {
@@ -35,7 +39,14 @@ public class CourseService {
         return "success";
     }
 
-//    public List<Course> getTopRatedCourses(int count) {
-//        return courseRepo.findTopByOrderBy;
-//    }
+    public List<Course> getTopRatedCourses(int count) {
+        List<Course> courses = courseRepo.findAll();
+        return courses.stream().limit(count).collect(Collectors.toList());
+    }
+
+    public Page<Course> getPaginatedCourses(int pageNumber, int itemsPerPage) {
+        Pageable page = PageRequest.of(pageNumber, itemsPerPage);
+        Page<Course> coursePage = courseRepo.findAll(page);
+        return coursePage;
+    }
 }
