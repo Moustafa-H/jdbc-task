@@ -1,9 +1,11 @@
 package org.example.jdbctask.controller;
 
+import org.example.jdbctask.dto.CourseDTO;
 import org.example.jdbctask.entity.Course;
 import org.example.jdbctask.service.CourseService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,61 +20,58 @@ public class CourseController {
     }
 
     @GetMapping("/course/{id}")
-    public String getCourse(@PathVariable int id) {
-        Course c = courseService.viewCourse(id);
-        return c.getId() != null ? c.toString() : "Not found.";
+    public ResponseEntity<CourseDTO> getCourse(@PathVariable int id) {
+        return ResponseEntity.ok(courseService.viewCourse(id));
     }
 
     @PostMapping("/course/add")
-    public String addCourse(@RequestParam int id,
-                            @RequestParam String name,
-                            @RequestParam(required = false) String desc,
-                            @RequestParam(required = false) Integer credit) {
-        Course course = new Course(
+    public ResponseEntity<CourseDTO> addCourse(@RequestParam int id,
+                                               @RequestParam String name,
+                                               @RequestParam(required = false) String desc,
+                                               @RequestParam(required = false) Integer credit) {
+        CourseDTO dto = new CourseDTO(
                 id,
                 name,
                 desc != null ? desc : "",
                 credit != null ? credit : 0 );
-        return courseService.addCourse(course);
+
+        return ResponseEntity.ok(courseService.addCourse(dto));
     }
 
     @PutMapping("/course/{id}/update")
-    public String updateCourse(@PathVariable int id,
+    public ResponseEntity<CourseDTO> updateCourse(@PathVariable int id,
                                @RequestParam(required = false) String name,
                                @RequestParam(required = false) String desc,
                                @RequestParam(required = false) Integer credit) {
-        Course course = courseService.viewCourse(id);
-        if (name != null) course.setName(name);
-        if (desc != null) course.setDescription(desc);
-        if (credit != null) course.setCredit(credit);
-        return courseService.updateCourse(course);
+        CourseDTO dto = courseService.viewCourse(id);
+        if (name != null) dto.setName(name);
+        if (desc != null) dto.setDescription(desc);
+        if (credit != null) dto.setCredit(credit);
+
+        return ResponseEntity.ok(courseService.addCourse(dto));
     }
 
     @DeleteMapping("/course/delete")
-    public String deleteCourse(@RequestParam int id) {
-        return courseService.deleteCourse(id);
+    public ResponseEntity<String> deleteCourse(@RequestParam int id) {
+        return ResponseEntity.ok(courseService.deleteCourse(id));
     }
 
     @GetMapping("/courses")
-    public String getRecommendedCourses() {
-        List<Course> courses = courseService.getTopRatedCourses(2);
-        String res = "";
-        for (Course c : courses) {
-            res += c.toString() + "\n";
-        }
-        return res;
+    public ResponseEntity<List<CourseDTO>> getRecommendedCourses() {
+        List<CourseDTO> dtos = courseService.getTopRatedCourses(2);
+        return ResponseEntity.ok().body(dtos);
     }
 
     @GetMapping("/courses/{pageNumber}")
-    public String getRecommendedCourses(@PathVariable int pageNumber) {
+    public ResponseEntity<String> getRecommendedCourses(@PathVariable int pageNumber) {
         int itemsPerPage = 2;
-        Page<Course> coursePage = courseService.getPaginatedCourses(pageNumber, itemsPerPage);
-        List<Course> courses = coursePage.get().toList();
+        Page<CourseDTO> dtoPage = courseService.getPaginatedCourses(pageNumber, itemsPerPage);
+        List<CourseDTO> dtos = dtoPage.get().toList();
         String res = "";
-        for (Course c : courses) {
-            res += c.toString() + "\n";
+        for (CourseDTO dto : dtos) {
+            res += dto.toString() + "\n";
         }
-        res += coursePage.toString().split(" containing")[0];
-        return res;
+        res += dtoPage.toString().split(" containing")[0];
+        return ResponseEntity.ok().body(res);
     }
 }

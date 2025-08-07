@@ -1,6 +1,8 @@
 package org.example.jdbctask.service;
 
+import org.example.jdbctask.dto.CourseDTO;
 import org.example.jdbctask.entity.Course;
+import org.example.jdbctask.mapper.CourseMapper;
 import org.example.jdbctask.repository.CourseRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -21,32 +23,37 @@ public class CourseService {
         this.courseRepo = courseRepo;
     }
 
-    public String addCourse(Course course) {
-        return courseRepo.save(course).toString();
+    public CourseDTO addCourse(CourseDTO dto) {
+        Course course = courseRepo.save(CourseMapper.INSTANCE.dtoToCourse(dto));
+        return CourseMapper.INSTANCE.courseToDto(course);
     }
 
-    public String updateCourse(Course course) {
-        return courseRepo.save(course).toString();
-    }
-
-    public Course viewCourse(int id) {
-        Optional<Course> c = courseRepo.findById(id);
-        return c.isPresent() ? c.get() : new Course();
+    public CourseDTO viewCourse(int id) {
+        Optional<Course> course = courseRepo.findById(id);
+        if (course.isPresent()) {
+            return CourseMapper.INSTANCE.courseToDto(course.get());
+        } else {
+            return new CourseDTO();
+        }
     }
 
     public String deleteCourse(int id) {
         courseRepo.deleteById(id);
-        return "success";
+        return "deleted successfully";
     }
 
-    public List<Course> getTopRatedCourses(int count) {
-        List<Course> courses = courseRepo.findAll();
-        return courses.stream().limit(count).collect(Collectors.toList());
+    public List<CourseDTO> getTopRatedCourses(int count) {
+        List<Course> courses = courseRepo.findAll()
+                .stream()
+                .limit(count)
+                .collect(Collectors.toList());
+
+        return CourseMapper.INSTANCE.coursesToDtos(courses);
     }
 
-    public Page<Course> getPaginatedCourses(int pageNumber, int itemsPerPage) {
+    public Page<CourseDTO> getPaginatedCourses(int pageNumber, int itemsPerPage) {
         Pageable page = PageRequest.of(pageNumber, itemsPerPage);
         Page<Course> coursePage = courseRepo.findAll(page);
-        return coursePage;
+        return coursePage.map(CourseMapper.INSTANCE::courseToDto);
     }
 }
