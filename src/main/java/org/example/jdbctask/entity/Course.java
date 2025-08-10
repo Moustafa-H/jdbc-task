@@ -1,28 +1,29 @@
 package org.example.jdbctask.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.util.List;
 
 @Entity
-//@Table(name = "Course")
+@Data
 public class Course {
-
     @Id
     @Column(
-            name = "id",
             updatable = false
     )
     private Integer id;
 
     @Column(
-            name = "name",
-            nullable = false
+            nullable = false,
+            length = 50
     )
     private String name;
 
     private String description;
 
-    private int credit;
+    private Integer credit;
+
+    @ManyToMany(mappedBy = "courses")
+    private List<Author> authors;
 }

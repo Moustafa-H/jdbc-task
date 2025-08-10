@@ -1,13 +1,14 @@
 package org.example.jdbctask.controller;
 
+import org.example.jdbctask.dto.AuthorDTO;
 import org.example.jdbctask.dto.CourseDTO;
-import org.example.jdbctask.entity.Course;
 import org.example.jdbctask.service.CourseService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -25,7 +26,7 @@ public class CourseController {
     }
 
     @PostMapping("/course/add")
-    public ResponseEntity<CourseDTO> addCourse(@RequestParam int id,
+    public ResponseEntity<CourseDTO> addCourse(@RequestParam Integer id,
                                                @RequestParam String name,
                                                @RequestParam(required = false) String desc,
                                                @RequestParam(required = false) Integer credit) {
@@ -33,7 +34,8 @@ public class CourseController {
                 id,
                 name,
                 desc != null ? desc : "",
-                credit != null ? credit : 0 );
+                credit != null ? credit : 0,
+                new ArrayList<AuthorDTO>());
 
         return ResponseEntity.ok(courseService.addCourse(dto));
     }
