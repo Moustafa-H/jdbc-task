@@ -24,11 +24,11 @@ public class Author {
 
     private Date birthdate;
 
-    @ManyToMany
-    @JoinTable(
-            name = "courseauthor",
-            joinColumns = @JoinColumn(name = "authorid"),
-            inverseJoinColumns = @JoinColumn(name = "courseid")
-    )
-    private List<Course> courses;
+//    @ManyToMany
+//    @JoinTable(
+//            name = "courseauthor",
+//            joinColumns = @JoinColumn(name = "authorid"),
+//            inverseJoinColumns = @JoinColumn(name = "courseid")
+//    )
+//    private List<Course> courses;
 }

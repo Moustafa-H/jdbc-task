@@ -25,16 +25,15 @@ public class CourseService {
 
     public CourseDTO addCourse(CourseDTO dto) {
         Course course = courseRepo.save(CourseMapper.INSTANCE.dtoToCourse(dto));
-        System.out.println(CourseMapper.INSTANCE.courseToDto(course));
         return CourseMapper.INSTANCE.courseToDto(course);
     }
 
-    public CourseDTO viewCourse(int id) {
+    public CourseDTO viewCourse(int id) throws Exception {
         Optional<Course> course = courseRepo.findById(id);
         if (course.isPresent()) {
             return CourseMapper.INSTANCE.courseToDto(course.get());
         } else {
-            return new CourseDTO();
+            throw new Exception("not found");
         }
     }
 

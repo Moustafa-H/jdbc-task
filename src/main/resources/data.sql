@@ -32,10 +32,10 @@ INSERT INTO Assessment (id, content, courseId) VALUES
                                                    (4, 'SQL queries and normalization assignment.', 4);
 
 -- Insert CourseAuthor relationships
-INSERT INTO CourseAuthor (courseId, authorId) VALUES
-                                                  (1, 1),
-                                                  (2, 1),
-                                                  (2, 2),
-                                                  (3, 3),
-                                                  (4, 2),
-                                                  (4, 3);
+-- INSERT INTO CourseAuthor (courseId, authorId) VALUES
+--                                                   (1, 1),
+--                                                   (2, 1),
+--                                                   (2, 2),
+--                                                   (3, 3),
+--                                                   (4, 2),
+--                                                   (4, 3);

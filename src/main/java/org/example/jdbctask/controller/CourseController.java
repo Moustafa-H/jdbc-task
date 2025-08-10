@@ -22,7 +22,11 @@ public class CourseController {
 
     @GetMapping("/course/{id}")
     public ResponseEntity<CourseDTO> getCourse(@PathVariable int id) {
-        return ResponseEntity.ok(courseService.viewCourse(id));
+        try {
+            return ResponseEntity.ok(courseService.viewCourse(id));
+        } catch (Exception e) {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     @PostMapping("/course/add")
@@ -45,12 +49,16 @@ public class CourseController {
                                @RequestParam(required = false) String name,
                                @RequestParam(required = false) String desc,
                                @RequestParam(required = false) Integer credit) {
-        CourseDTO dto = courseService.viewCourse(id);
-        if (name != null) dto.setName(name);
-        if (desc != null) dto.setDescription(desc);
-        if (credit != null) dto.setCredit(credit);
+        try {
+            CourseDTO dto = courseService.viewCourse(id);
+            if (name != null) dto.setName(name);
+            if (desc != null) dto.setDescription(desc);
+            if (credit != null) dto.setCredit(credit);
 
-        return ResponseEntity.ok(courseService.addCourse(dto));
+            return ResponseEntity.ok(courseService.addCourse(dto));
+        } catch (Exception e) {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     @DeleteMapping("/course/delete")

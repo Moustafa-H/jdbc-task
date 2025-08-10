@@ -1,6 +1,8 @@
 package org.example.jdbctask.service;
 
+import org.example.jdbctask.dto.AuthorDTO;
 import org.example.jdbctask.entity.Author;
+import org.example.jdbctask.mapper.AuthorMapper;
 import org.example.jdbctask.repository.AuthorRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -14,7 +16,8 @@ public class AuthorService {
         this.authorRepo = authorRepo;
     }
 
-    public Author getAuthorByEmail(String email) {
-        return authorRepo.findByEmail(email);
+    public AuthorDTO getAuthorByEmail(String email) {
+        Author author = authorRepo.findByEmail(email);
+        return AuthorMapper.INSTANCE.authorToDto(author);
     }
 }
