@@ -39,3 +39,7 @@ INSERT INTO Assessment (id, content, courseId) VALUES
 --                                                   (3, 3),
 --                                                   (4, 2),
 --                                                   (4, 3);
+
+INSERT INTO Users (username, password, role) VALUES
+                                                    ('test', '$2a$12$orKh8NzpqphZEcayQyZ3Z.CLRZQRjoS/WCA.B6IW5kTLPW8.3gm2i', 'USER'),
+                                                    ('admin', '$2a$12$orKh8NzpqphZEcayQyZ3Z.CLRZQRjoS/WCA.B6IW5kTLPW8.3gm2i', 'ADMIN');
