@@ -1,6 +1,5 @@
 package org.example.jdbctask.controller;
 
-import org.example.jdbctask.dto.AuthorDTO;
 import org.example.jdbctask.dto.CourseDTO;
 import org.example.jdbctask.service.CourseService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -8,7 +7,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -38,8 +36,7 @@ public class CourseController {
                 id,
                 name,
                 desc != null ? desc : "",
-                credit != null ? credit : 0,
-                new ArrayList<AuthorDTO>());
+                credit != null ? credit : 0);
 
         return ResponseEntity.ok(courseService.addCourse(dto));
     }
@@ -73,15 +70,9 @@ public class CourseController {
     }
 
     @GetMapping("/courses/{pageNumber}")
-    public ResponseEntity<String> getRecommendedCourses(@PathVariable int pageNumber) {
+    public ResponseEntity<Page<CourseDTO>> getPaginatedCourses(@PathVariable int pageNumber) {
         int itemsPerPage = 2;
         Page<CourseDTO> dtoPage = courseService.getPaginatedCourses(pageNumber, itemsPerPage);
-        List<CourseDTO> dtos = dtoPage.get().toList();
-        String res = "";
-        for (CourseDTO dto : dtos) {
-            res += dto.toString() + "\n";
-        }
-        res += dtoPage.toString().split(" containing")[0];
-        return ResponseEntity.ok().body(res);
+        return ResponseEntity.ok(dtoPage);
     }
 }

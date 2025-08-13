@@ -36,8 +36,7 @@ public class CourseServiceTest {
                 5,
                 "test name",
                 "",
-                4,
-                new ArrayList<AuthorDTO>());
+                4);
 
         Course course = new Course();
         course.setId(5);
@@ -62,8 +61,7 @@ public class CourseServiceTest {
                 5,
                 "test name",
                 "",
-                4,
-                new ArrayList<AuthorDTO>());
+                4);
 
         Course course = new Course();
         course.setId(5);
@@ -107,15 +105,13 @@ public class CourseServiceTest {
                 5,
                 "test name",
                 "",
-                4,
-                new ArrayList<AuthorDTO>());
+                4);
 
         CourseDTO dto2 = new CourseDTO(
                 6,
                 "course 2",
                 "",
-                3,
-                new ArrayList<AuthorDTO>());
+                3);
 
         Course course1 = new Course();
         course1.setId(5);
@@ -151,15 +147,13 @@ public class CourseServiceTest {
                 5,
                 "test name",
                 "",
-                4,
-                new ArrayList<AuthorDTO>());
+                4);
 
         CourseDTO dto2 = new CourseDTO(
                 6,
                 "course 2",
                 "",
-                3,
-                new ArrayList<AuthorDTO>());
+                3);
 
         Course course1 = new Course();
         course1.setId(5);

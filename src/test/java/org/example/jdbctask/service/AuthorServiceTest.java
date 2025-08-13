@@ -31,8 +31,7 @@ public class AuthorServiceTest {
                 1,
                 "author name",
                 "author@example.com",
-                new Date(),
-                new ArrayList<CourseDTO>());
+                new Date());
 
         Author author = new Author();
         author.setId(1);

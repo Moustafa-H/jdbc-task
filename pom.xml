@@ -104,6 +104,9 @@
                         <exclude>org/example/jdbctask/dto/**</exclude>
                         <exclude>org/example/jdbctask/entity/**</exclude>
                         <exclude>org/example/jdbctask/mapper/**</exclude>
+                        <exclude>org/example/jdbctask/service/CustomUserDetailsService.class</exclude>
+                        <exclude>org/example/jdbctask/filter/**</exclude>
+                        <exclude>org/example/jdbctask/JdbcTaskApplication.class</exclude>
                     </excludes>
                 </configuration>
                 <executions>
@@ -113,7 +116,6 @@
                             <goal>prepare-agent</goal>
                         </goals>
                     </execution>
-
                     <execution>
                         <id>report</id>
                         <phase>prepare-package</phase>

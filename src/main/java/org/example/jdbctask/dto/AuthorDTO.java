@@ -16,8 +16,7 @@ public class AuthorDTO {
     private String name;
     private String email;
     private Date birthdate;
-    @Nullable
-    private List<CourseDTO> courses;
+//    private List<CourseDTO> courses;
 
     @Override
     public String toString() {

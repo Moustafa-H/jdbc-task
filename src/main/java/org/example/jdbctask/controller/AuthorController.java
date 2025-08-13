@@ -19,8 +19,8 @@ public class AuthorController {
     }
 
     @GetMapping("author")
-    public ResponseEntity<String> getAuthor(@RequestParam String email) {
+    public ResponseEntity<AuthorDTO> getAuthor(@RequestParam String email) {
         AuthorDTO dto = authorService.getAuthorByEmail(email);
-        return ResponseEntity.ok(dto.toString());
+        return ResponseEntity.ok(dto);
     }
 }

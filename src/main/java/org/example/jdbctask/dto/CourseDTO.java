@@ -14,7 +14,7 @@ public class CourseDTO {
     private String name;
     private String description;
     private Integer credit;
-    private List<AuthorDTO> authors;
+//    private List<AuthorDTO> authors;
 
     @Override
     public String toString() {

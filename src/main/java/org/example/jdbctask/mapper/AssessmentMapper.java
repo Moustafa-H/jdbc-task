@@ -5,7 +5,7 @@ import org.example.jdbctask.entity.Assessment;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
-@Mapper
+@Mapper(uses = { CourseMapper.class })
 public interface AssessmentMapper {
     AssessmentMapper INSTANCE = Mappers.getMapper(AssessmentMapper.class);
 
