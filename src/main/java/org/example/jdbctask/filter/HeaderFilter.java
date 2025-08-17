@@ -10,7 +10,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.util.Objects;
 
-@Component
+//@Component
 public class HeaderFilter extends OncePerRequestFilter {
 
     @Override

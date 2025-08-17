@@ -43,7 +43,7 @@ public class AuthorControllerIntegrationTest {
     @Test
     void getAuthorByEmail() throws Exception {
         mvc.perform(get("/author")
-                        .param("email", "john@example.com")
+                        .param("email", "author@example.com")
                         .header("x-validation-report", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())

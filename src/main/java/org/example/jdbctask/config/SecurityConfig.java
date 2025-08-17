@@ -18,19 +18,19 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @EnableWebSecurity
 public class SecurityConfig {
     private UserDetailsService userDetailsService;
-    private HeaderFilter headerFilter;
+//    private HeaderFilter headerFilter;
 
     @Autowired
-    public SecurityConfig(UserDetailsService userDetailsService, HeaderFilter headerFilter) {
+    public SecurityConfig(UserDetailsService userDetailsService) {
         this.userDetailsService = userDetailsService;
-        this.headerFilter = headerFilter;
+//        this.headerFilter = headerFilter;
     }
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
                 .csrf(customizer -> customizer.disable())
-                .addFilterBefore(headerFilter, UsernamePasswordAuthenticationFilter.class)
+//                .addFilterBefore(headerFilter, UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(request -> request
                         .requestMatchers(
                                 "/course/add/**",
