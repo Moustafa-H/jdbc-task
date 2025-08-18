@@ -24,6 +24,7 @@ public class Course {
 
     private Integer credit;
 
+
 //    @ManyToMany(mappedBy = "courses")
 //    private List<Author> authors;
 }

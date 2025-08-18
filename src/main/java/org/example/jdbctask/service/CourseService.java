@@ -1,5 +1,8 @@
 package org.example.jdbctask.service;
 
+import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.example.jdbctask.dto.CourseDTO;
 import org.example.jdbctask.entity.Course;
 import org.example.jdbctask.mapper.CourseMapper;
@@ -15,13 +18,10 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
+@RequiredArgsConstructor
+@Slf4j
 public class CourseService {
-    private CourseRepository courseRepo;
-
-    @Autowired
-    public void setCourseRepo(CourseRepository courseRepo) {
-        this.courseRepo = courseRepo;
-    }
+    private final CourseRepository courseRepo;
 
     public CourseDTO addCourse(CourseDTO dto) {
         Course course = courseRepo.save(CourseMapper.INSTANCE.dtoToCourse(dto));

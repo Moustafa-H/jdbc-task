@@ -1,5 +1,7 @@
 package org.example.jdbctask.controller;
 
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.example.jdbctask.dto.CourseDTO;
 import org.example.jdbctask.service.CourseService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,13 +12,9 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 public class CourseController {
-    private CourseService courseService;
-
-    @Autowired
-    public void setCourseService(CourseService courseService) {
-        this.courseService = courseService;
-    }
+    private final CourseService courseService;
 
     @GetMapping("/course/{id}")
     public ResponseEntity<CourseDTO> getCourse(@PathVariable int id) {
@@ -28,15 +26,12 @@ public class CourseController {
     }
 
     @PostMapping("/course/add")
-    public ResponseEntity<CourseDTO> addCourse(@RequestParam Integer id,
-                                               @RequestParam String name,
-                                               @RequestParam(required = false) String desc,
-                                               @RequestParam(required = false) Integer credit) {
-        CourseDTO dto = new CourseDTO(
-                id,
-                name,
-                desc != null ? desc : "",
-                credit != null ? credit : 0);
+    public ResponseEntity<CourseDTO> addCourse(@RequestBody @Valid CourseDTO dto) {
+//        CourseDTO dto = new CourseDTO(
+//                id,
+//                name,
+//                desc != null ? desc : "",
+//                credit != null ? credit : 0);
 
         return ResponseEntity.ok(courseService.addCourse(dto));
     }
@@ -54,11 +49,12 @@ public class CourseController {
 
             return ResponseEntity.ok(courseService.addCourse(dto));
         } catch (Exception e) {
+//            System.err.println(e);
             return ResponseEntity.notFound().build();
         }
     }
 
-    @DeleteMapping("/course/delete")
+    @DeleteMapping("/courses")
     public ResponseEntity<String> deleteCourse(@RequestParam int id) {
         return ResponseEntity.ok(courseService.deleteCourse(id));
     }
