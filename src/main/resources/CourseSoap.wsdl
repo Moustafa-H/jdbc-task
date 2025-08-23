@@ -1,0 +1,52 @@
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                  xmlns:tns="http://example.com/coursesoap"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  targetNamespace="http://example.com/coursesoap">
+
+    <wsdl:types>
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                   targetNamespace="http://example.com/coursesoap"
+                   elementFormDefault="qualified">
+
+            <!-- Import CourseSoap.xsd with matching namespace -->
+            <xs:import namespace="http://example.com/coursesoap"
+                       schemaLocation="CourseSoap.xsd"/>
+        </xs:schema>
+    </wsdl:types>
+
+    <wsdl:message name="GetCourseSoapRequest">
+        <wsdl:part name="request" element="tns:GetCourseSoapRequest"/>
+    </wsdl:message>
+
+    <wsdl:message name="GetCourseSoapResponse">
+        <wsdl:part name="response" element="tns:GetCourseSoapResponse"/>
+    </wsdl:message>
+
+    <wsdl:portType name="CourseSoapPortType">
+        <wsdl:operation name="GetCourseSoap">
+            <wsdl:input message="tns:GetCourseSoapRequest"/>
+            <wsdl:output message="tns:GetCourseSoapResponse"/>
+        </wsdl:operation>
+    </wsdl:portType>
+
+    <wsdl:binding name="CourseSoapBinding" type="tns:CourseSoapPortType">
+        <soap:binding style="document"
+                      transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="GetCourseSoap">
+            <soap:operation soapAction="http://example.com/coursesoap/GetCourseSoap"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+
+    <wsdl:service name="CourseSoapService">
+        <wsdl:port name="CourseSoapPort" binding="tns:CourseSoapBinding">
+            <soap:address location="http://localhost:8080/ws"/>
+        </wsdl:port>
+    </wsdl:service>
+</wsdl:definitions>

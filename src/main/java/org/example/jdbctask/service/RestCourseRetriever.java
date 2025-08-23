@@ -1,25 +1,26 @@
 package org.example.jdbctask.service;
 
-import lombok.RequiredArgsConstructor;
 import org.example.jdbctask.dto.CourseDTO;
-import org.example.jdbctask.entity.Course;
-import org.example.jdbctask.mapper.CourseMapper;
+import org.example.jdbctask.client.CourseClient;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 
 @Service
+//@RequiredArgsConstructor
 @ConditionalOnExpression("'${course.source:db}'=='rest'")
 public class RestCourseRetriever implements CourseRetriever {
-    private final RestTemplate restTemplate = new RestTemplate();
+    private final CourseClient courseClient;
+
+    @Autowired
+    public RestCourseRetriever(CourseClient courseClient) {
+        this.courseClient = courseClient;
+    }
 
     @Override
     public List<CourseDTO> getCourses() {
-        CourseDTO[] dtos = restTemplate
-                .getForEntity("http://localhost:8081/courses", CourseDTO[].class)
-                .getBody();
-        return dtos != null ? List.of(dtos) : List.of();
+        return courseClient.getCourses();
     }
 }

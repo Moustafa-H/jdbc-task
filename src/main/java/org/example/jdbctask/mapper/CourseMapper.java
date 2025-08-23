@@ -13,13 +13,13 @@ import java.util.List;
 public interface CourseMapper {
     CourseMapper INSTANCE = Mappers.getMapper(CourseMapper.class);
 
-    @Mapping(target = "name", source = "id", qualifiedByName = "dsa")
+//    @Mapping(target = "name", source = "id", qualifiedByName = "dsa")
     CourseDTO courseToDto(Course course);
     Course dtoToCourse(CourseDTO courseDTO);
     List<CourseDTO> coursesToDtos(List<Course> courses);
 
-    @Named("dsa")
-    default String asd(Integer id) {
-        return "passport";
-    }
+//    @Named("dsa")
+//    default String asd(Integer id) {
+//        return "passport";
+//    }
 }

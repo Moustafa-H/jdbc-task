@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://example.com/coursesoap"
+           xmlns="http://example.com/coursesoap"
+           elementFormDefault="qualified">
+
+    <xs:complexType name="CourseSoap">
+        <xs:sequence>
+            <xs:element name="id" type="xs:int"/>
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="description" type="xs:string"/>
+            <xs:element name="credit" type="xs:int"/>
+            <xs:element name="book" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:element name="CoursesSoap">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="CourseSoap" type="CourseSoap" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetCourseSoapRequest" type="xs:anyType"/>
+
+    <xs:element name="GetCourseSoapResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="CoursesSoap"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

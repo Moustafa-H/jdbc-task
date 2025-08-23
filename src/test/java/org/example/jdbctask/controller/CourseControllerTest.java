@@ -71,12 +71,7 @@ public class CourseControllerTest {
 
     @Test
     void addCourse() {
-        ResponseEntity<CourseDTO> result = courseController.addCourse(
-                dto.getId(),
-                dto.getName(),
-                dto.getDescription(),
-                dto.getCredit()
-        );
+        ResponseEntity<CourseDTO> result = courseController.addCourse(dto);
 
         assertNotNull(result.getBody());
         assertEquals(dto, result.getBody());
